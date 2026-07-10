@@ -2,9 +2,11 @@ const myLibrary = [];
 
 const addBookButton = document.querySelector("#add-book-button");
 const dialog = document.querySelector("dialog");
-const dialogSubmitButton = document.querySelector("form");
+const dialogForm = document.querySelector("form[action='dialog']");
+const dialogCancelButton = document.querySelector(".cancel-button");
 
 addBookButton.addEventListener("click", (e) => dialog.showModal());
+dialogCancelButton.addEventListener("click", () => dialog.close("cancel"));
 
 function Book(title, author, pages, read, id) {
   if (!new.target) {
