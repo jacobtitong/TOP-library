@@ -1,5 +1,24 @@
+/* Main Layout */
 body {
   height: 100vh;
   display: grid;
   grid-template-rows: 70px 1fr 25px;
+  grid-template-areas: "header" "main" "footer";
+}
+
+header,
+main {
+  display: grid;
+  grid-template-columns: minmax(500px, 1500px);
+  justify-content: center;
+}
+
+.header-contents-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+}
+
+footer {
+  justify-self: center;
 }
