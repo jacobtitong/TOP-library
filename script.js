@@ -2,6 +2,8 @@ const myLibrary = [];
 
 const addBookButton = document.querySelector("#add-book-button");
 const dialog = document.querySelector("dialog");
+const dialogSubmitButton = document.querySelector("form");
+
 addBookButton.addEventListener("click", (e) => dialog.showModal());
 
 function Book(title, author, pages, read, id) {

@@ -144,7 +144,7 @@ dialog {
   width: 50vw;
   height: min-content;
   max-width: 250px;
-  border: none;
+  border: 1px black solid;
   border-radius: 10px;
 }
 
@@ -161,9 +161,22 @@ dialog form {
 }
 
 dialog form > p {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: bold;
   text-align: center;
+  display: grid;
+  grid-template-columns: 1fr min-content;
+}
+
+dialog form > p span,
+dialog form > p .cancel-button {
+  width: 25px;
+  height: 25px;
+  fill: gray;
+}
+
+dialog form > p .cancel-button {
+  cursor: pointer;
 }
 
 input {
