@@ -68,6 +68,7 @@ header {
   gap: 20px;
 }
 
+/* Card Design */
 .booklist > div {
   width: 100%;
   height: 250px;
@@ -129,4 +130,66 @@ footer a {
 
 footer a:hover {
   text-decoration: underline;
+}
+
+/* Dialog Design */
+dialog {
+  width: 50vw;
+  height: min-content;
+  max-width: 250px;
+  border: none;
+  border-radius: 10px;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+dialog form {
+  width: 100%;
+  display: grid;
+  align-content: start;
+  gap: 15px;
+}
+
+dialog form > p {
+  font-size: 1.75rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  height: min-content;
+  font-size: 1.25rem;
+  padding: 5px;
+  border: 1px solid gray;
+  border-radius: 10px;
+}
+
+input:focus {
+  outline: none;
+}
+
+label[for="status"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+input[type="checkbox"] {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 10px;
+}
+
+dialog form button {
+  height: 45px;
+  border: 0;
+  border-radius: 10px;
+  background-color: rgb(138, 218, 138);
+  font-weight: bold;
+  cursor: pointer;
 }

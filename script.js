@@ -1,5 +1,9 @@
 const myLibrary = [];
 
+const addBookButton = document.querySelector("#add-book-button");
+const dialog = document.querySelector("dialog");
+addBookButton.addEventListener("click", (e) => dialog.showModal());
+
 function Book(title, author, pages, read, id) {
   if (!new.target) {
     throw Error("You must use the 'new' operator to call the constructor");

@@ -31,6 +31,19 @@
     </header>
     <main>
       <div class="main-contents-container">
+        <dialog>
+          <form action="">
+            <p>Add new book</p>
+            <input type="text" id="title" placeholder="Title" />
+            <input type="text" id="author" placeholder="Author" />
+            <input type="number" id="pages" min="1" placeholder="Pages" />
+            <label for="status">
+              <input type="checkbox" id="status" />
+              I have read the book
+            </label>
+            <button>Submit</button>
+          </form>
+        </dialog>
         <h1>Your Books</h1>
         <div class="booklist">
           <div style="display: none">
