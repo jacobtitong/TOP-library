@@ -2,7 +2,7 @@
 body {
   height: 100vh;
   display: grid;
-  grid-template-rows: 70px 1fr 25px;
+  grid-template-rows: 70px 1fr 35px;
   grid-template-areas: "header" "main" "footer";
 }
 
@@ -15,10 +15,37 @@ main {
 
 .header-contents-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 4fr 1fr;
   align-content: center;
 }
 
 footer {
   justify-self: center;
+  display: flex;
+  align-items: center;
+}
+
+/* Design */
+header {
+  box-shadow: 0 8px 6px -6px rgba(0, 0, 0, 0.3);
+}
+
+.header-text {
+  display: flex;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-left: 30px;
+}
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+
+.profile-container > svg {
+  height: 100%;
+  width: 50px;
+  fill: black;
 }
