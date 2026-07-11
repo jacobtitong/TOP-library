@@ -2,11 +2,26 @@ const myLibrary = [];
 
 const addBookButton = document.querySelector("#add-book-button");
 const dialog = document.querySelector("dialog");
-const dialogForm = document.querySelector("form[action='dialog']");
+const dialogForm = document.querySelector("form[method='dialog']");
 const dialogCancelButton = document.querySelector(".cancel-button");
 
-addBookButton.addEventListener("click", (e) => dialog.showModal());
+// Adding a book feature
+addBookButton.addEventListener("click", () => dialog.showModal());
 dialogCancelButton.addEventListener("click", () => dialog.close("cancel"));
+dialogForm.addEventListener("submit", (e) => {
+  // Stops the browser from reloading the page
+  e.preventDefault();
+
+  const bookTitle = dialogForm.elements.title.value;
+  const bookAuthor = dialogForm.elements.author.value;
+  const bookPages = dialogForm.elements.pages.value;
+  const bookStatus = dialogForm.elements.status.checked;
+
+  dialog.close();
+  addBookToLibrary(bookTitle, bookAuthor, bookPages, bookStatus);
+
+  displayBook();
+});
 
 function Book(title, author, pages, read, id) {
   if (!new.target) {
@@ -27,6 +42,63 @@ Book.prototype.info = function () {
 function addBookToLibrary(title, author, pages, read) {
   const newBook = new Book(title, author, pages, read, crypto.randomUUID());
   myLibrary.push(newBook);
+}
+
+function displayBook() {
+  const cardsContainer = document.querySelector(".booklist");
+
+  createBookCard(cardsContainer);
+}
+
+function createBookCard(cardsContainer) {
+  const recentBook = myLibrary[myLibrary.length - 1];
+
+  // Card
+  const card = document.createElement("div");
+  card.classList.add("card");
+
+  // Svg
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNamespace, "svg");
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  svg.setAttribute("height", "24px");
+  svg.setAttribute("viewBox", "0 -960 960 960");
+  svg.setAttribute("width", "24px");
+  svg.setAttribute("fill", "#e3e3e3");
+  const path = document.createElementNS(svgNamespace, "path");
+  path.setAttribute(
+    "d",
+    "M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z",
+  );
+
+  // Nest path inside SVG
+  svg.appendChild(path);
+
+  // Book title
+  const titleSpan = document.createElement("span");
+  titleSpan.classList.add("book-title");
+  titleSpan.textContent = recentBook.title;
+
+  const authorSpan = document.createElement("span");
+  authorSpan.classList.add("book-author");
+  authorSpan.textContent = recentBook.author;
+
+  const pagesSpan = document.createElement("span");
+  pagesSpan.classList.add("book-pages");
+  pagesSpan.textContent = recentBook.pages;
+
+  const statusP = document.createElement("p");
+  statusP.classList.add("book-status");
+  statusP.textContent = recentBook.read ? "has been read" : "not read yet";
+
+  // Assembles all elements into the card
+  card.appendChild(svg);
+  card.appendChild(titleSpan);
+  card.appendChild(authorSpan);
+  card.appendChild(pagesSpan);
+  card.appendChild(statusP);
+
+  cardsContainer.appendChild(card);
 }
 
 /* TEST
