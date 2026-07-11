@@ -5,6 +5,8 @@ const dialog = document.querySelector("dialog");
 const dialogForm = document.querySelector("form[method='dialog']");
 const dialogCancelButton = document.querySelector(".cancel-button");
 
+const bookList = document.querySelector(".booklist");
+
 // Adding a book feature
 addBookButton.addEventListener("click", () => {
   dialogForm.reset();
@@ -27,7 +29,6 @@ dialogForm.addEventListener("submit", (e) => {
 });
 
 // Changing status of a book
-const bookList = document.querySelector(".booklist");
 bookList.addEventListener("click", (e) => {
   // Gets the element if the e.target is .book-status or inside it
   const element = e.target.closest(".book-status");
@@ -43,6 +44,25 @@ bookList.addEventListener("click", (e) => {
     element.classList.remove("unread");
     element.classList.add("read");
     element.textContent = "has been read";
+  }
+});
+
+// Deleting a book card
+bookList.addEventListener("click", (e) => {
+  // Gets the closest .delete-button that contains e.target (in this case, e.target is the svg or its children elements)
+  const deleteButton = e.target.closest(".delete-button");
+  if (!deleteButton) return;
+
+  // Gets the closest .card that contains the deleteButton
+  const card = deleteButton.closest(".card");
+
+  const clickedCardID = card.getAttribute("data-id");
+
+  // If found, card will be removed
+  if (card) {
+    card.remove();
+
+    myLibrary.filter((book) => book.id !== clickedCardID);
   }
 });
 
@@ -79,6 +99,7 @@ function createBookCard(cardsContainer) {
   // Card
   const card = document.createElement("div");
   card.classList.add("card");
+  card.setAttribute("data-id", recentBook.id);
 
   // Svg
   const svgNamespace = "http://www.w3.org/2000/svg";
@@ -88,6 +109,7 @@ function createBookCard(cardsContainer) {
   svg.setAttribute("viewBox", "0 -960 960 960");
   svg.setAttribute("width", "24px");
   svg.setAttribute("fill", "#e3e3e3");
+  svg.classList.add("delete-button");
   const path = document.createElementNS(svgNamespace, "path");
   path.setAttribute(
     "d",
