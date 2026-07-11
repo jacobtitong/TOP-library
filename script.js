@@ -133,21 +133,22 @@ function createBookCard(cardsContainer) {
 
   // Book title
   const titleSpan = document.createElement("span");
-  titleSpan.classList.add("book-title");
+  titleSpan.classList.add("book-title", "truncate");
   titleSpan.textContent = recentBook.title;
 
   const authorSpan = document.createElement("span");
-  authorSpan.classList.add("book-author");
+  authorSpan.classList.add("book-author", "truncate");
   authorSpan.textContent = recentBook.author;
 
   const pagesSpan = document.createElement("span");
-  pagesSpan.classList.add("book-pages");
+  pagesSpan.classList.add("book-pages", "truncate");
   pagesSpan.textContent = recentBook.pages;
 
   const statusP = document.createElement("p");
   statusP.classList.add(
     "book-status",
     `${recentBook.read ? "read" : "unread"}`,
+    "truncate",
   );
   statusP.textContent = recentBook.read ? "has been read" : "not read yet";
 

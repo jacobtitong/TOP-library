@@ -87,6 +87,11 @@ header {
   cursor: pointer;
 }
 
+.card > span,
+.card > p {
+  width: 100%;
+}
+
 .book-title {
   font-weight: bold;
   font-size: 1.5rem;
@@ -219,4 +224,12 @@ dialog form button {
   background-color: rgb(138, 218, 138);
   font-weight: bold;
   cursor: pointer;
+}
+
+/* Truncating Feature */
+.truncate {
+  width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
