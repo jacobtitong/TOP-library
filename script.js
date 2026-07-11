@@ -26,6 +26,26 @@ dialogForm.addEventListener("submit", (e) => {
   displayBook();
 });
 
+// Changing status of a book
+const bookList = document.querySelector(".booklist");
+bookList.addEventListener("click", (e) => {
+  // Gets the element if the e.target is .book-status or inside it
+  const element = e.target.closest(".book-status");
+
+  // Exits the function if the clicked item is outside the .book-status element
+  if (!element) return;
+
+  if (element.classList.contains("read")) {
+    element.classList.remove("read");
+    element.classList.add("unread");
+    element.textContent = "not read yet";
+  } else {
+    element.classList.remove("unread");
+    element.classList.add("read");
+    element.textContent = "has been read";
+  }
+});
+
 function Book(title, author, pages, read, id) {
   if (!new.target) {
     throw Error("You must use the 'new' operator to call the constructor");
@@ -91,7 +111,10 @@ function createBookCard(cardsContainer) {
   pagesSpan.textContent = recentBook.pages;
 
   const statusP = document.createElement("p");
-  statusP.classList.add("book-status");
+  statusP.classList.add(
+    "book-status",
+    `${recentBook.read ? "read" : "unread"}`,
+  );
   statusP.textContent = recentBook.read ? "has been read" : "not read yet";
 
   // Assembles all elements into the card
