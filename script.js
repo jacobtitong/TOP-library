@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 
 const addBookButton = document.querySelector("#add-book-button");
 const dialog = document.querySelector("dialog");
@@ -26,6 +26,7 @@ dialogForm.addEventListener("submit", (e) => {
   addBookToLibrary(bookTitle, bookAuthor, bookPages, bookStatus);
 
   displayBook();
+  console.table(myLibrary);
 });
 
 // Changing status of a book
@@ -62,7 +63,8 @@ bookList.addEventListener("click", (e) => {
   if (card) {
     card.remove();
 
-    myLibrary.filter((book) => book.id !== clickedCardID);
+    myLibrary = myLibrary.filter((book) => book.id !== clickedCardID);
+    console.table(myLibrary);
   }
 });
 
