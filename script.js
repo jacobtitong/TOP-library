@@ -6,7 +6,10 @@ const dialogForm = document.querySelector("form[method='dialog']");
 const dialogCancelButton = document.querySelector(".cancel-button");
 
 // Adding a book feature
-addBookButton.addEventListener("click", () => dialog.showModal());
+addBookButton.addEventListener("click", () => {
+  dialogForm.reset();
+  dialog.showModal();
+});
 dialogCancelButton.addEventListener("click", () => dialog.close("cancel"));
 dialogForm.addEventListener("submit", (e) => {
   // Stops the browser from reloading the page

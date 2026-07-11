@@ -110,6 +110,12 @@ header {
   color: white;
   background-color: rgb(218, 79, 79);
   align-self: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+p.book-status.read {
+  background-color: rgb(92, 189, 100);
 }
 
 #add-book-button {
