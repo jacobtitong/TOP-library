@@ -90,6 +90,10 @@ Book.prototype.info = function () {
   return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "has been read" : "not read yet"}`;
 };
 
+Book.prototype.toggleRead = function (object) {
+  object.read = !object.read;
+};
+
 function addBookToLibrary(title, author, pages, read) {
   const newBook = new Book(title, author, pages, read, crypto.randomUUID());
   myLibrary.push(newBook);
@@ -160,7 +164,7 @@ function createBookCard(cardsContainer) {
 function updateBookStatus(clickedCardID) {
   myLibrary = myLibrary.map((object) => {
     if (object.id === clickedCardID) {
-      object.read = !object.read;
+      object.toggleRead(object);
     }
     return object;
   });
