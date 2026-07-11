@@ -37,6 +37,11 @@ bookList.addEventListener("click", (e) => {
   // Exits the function if the clicked item is outside the .book-status element
   if (!element) return;
 
+  // Gets the closest .card that contains the element (in this case, .book-status)
+  const card = element.closest(".card");
+
+  const clickedCardID = card.getAttribute("data-id");
+
   if (element.classList.contains("read")) {
     element.classList.remove("read");
     element.classList.add("unread");
@@ -46,6 +51,7 @@ bookList.addEventListener("click", (e) => {
     element.classList.add("read");
     element.textContent = "has been read";
   }
+  updateBookStatus(clickedCardID);
 });
 
 // Deleting a book card
@@ -151,7 +157,11 @@ function createBookCard(cardsContainer) {
   cardsContainer.appendChild(card);
 }
 
-/* TEST
-addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
-console.table(myLibrary);
-*/
+function updateBookStatus(clickedCardID) {
+  myLibrary = myLibrary.map((object) => {
+    if (object.id === clickedCardID) {
+      object.read = !object.read;
+    }
+    return object;
+  });
+}
