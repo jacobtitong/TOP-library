@@ -74,25 +74,43 @@ bookList.addEventListener("click", (e) => {
   }
 });
 
-function Book(title, author, pages, read, id) {
-  if (!new.target) {
-    throw Error("You must use the 'new' operator to call the constructor");
+// !!! OLD SYNTAX !!! FUNCTION CONSTRUCTOR
+// function Book(title, author, pages, read, id) {
+//   if (!new.target) {
+//     throw Error("You must use the 'new' operator to call the constructor");
+//   }
+
+//   this.title = title;
+//   this.author = author;
+//   this.pages = pages;
+//   this.read = read;
+//   this.id = id;
+// }
+
+// Book.prototype.info = function () {
+//   return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "has been read" : "not read yet"}`;
+// };
+
+// Book.prototype.toggleRead = function (object) {
+//   object.read = !object.read;
+// };
+
+class Book {
+  constructor(title, author, pages, read, id) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+    this.id = id;
+  }
+  info() {
+    return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "has been read" : "not read yet"}`;
   }
 
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-  this.id = id;
+  toggleRead(object) {
+    object.read = !object.read;
+  }
 }
-
-Book.prototype.info = function () {
-  return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "has been read" : "not read yet"}`;
-};
-
-Book.prototype.toggleRead = function (object) {
-  object.read = !object.read;
-};
 
 function addBookToLibrary(title, author, pages, read) {
   const newBook = new Book(title, author, pages, read, crypto.randomUUID());
