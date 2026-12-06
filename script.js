@@ -7,6 +7,12 @@ const dialogCancelButton = document.querySelector(".cancel-button");
 
 const bookList = document.querySelector(".booklist");
 
+// Dialog Form Elements
+const bookTitle = dialogForm.elements.title;
+const bookAuthor = dialogForm.elements.author;
+const bookPages = dialogForm.elements.pages;
+const bookStatus = dialogForm.elements.status;
+
 // Adding a book feature
 addBookButton.addEventListener("click", () => {
   dialogForm.reset();
@@ -17,19 +23,38 @@ dialogForm.addEventListener("submit", (e) => {
   // Stops the browser from reloading the page
   e.preventDefault();
 
-  const bookTitle = dialogForm.elements.title.value;
-  const bookAuthor = dialogForm.elements.author.value;
-  const bookPages = dialogForm.elements.pages.value;
-  const bookStatus = dialogForm.elements.status.checked;
-
   dialog.close();
-  addBookToLibrary(bookTitle, bookAuthor, bookPages, bookStatus);
+  addBookToLibrary(
+    bookTitle.value,
+    bookAuthor.value,
+    bookPages.value,
+    bookStatus.checked,
+  );
 
   displayBook();
   console.table(myLibrary);
 });
 
 /* Form Validations */
+function checkIfMissing({ input, errorMessage }) {
+  if (!input.value.length) {
+    input.setCustomValidity(errorMessage);
+    input.reportValidity();
+    return true;
+  }
+  input.setCustomValidity("");
+  return false;
+}
+
+bookTitle.addEventListener("input", (e) =>
+  checkIfMissing({ input: bookTitle, errorMessage: "Title must be filled!" }),
+);
+bookAuthor.addEventListener("input", (e) =>
+  checkIfMissing({ input: bookAuthor, errorMessage: "Author must be filled!" }),
+);
+bookPages.addEventListener("input", (e) =>
+  checkIfMissing({ input: bookPages, errorMessage: "Pages must be filled!" }),
+);
 
 // Changing status of a book
 bookList.addEventListener("click", (e) => {
