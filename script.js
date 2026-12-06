@@ -4,6 +4,7 @@ const addBookButton = document.querySelector("#add-book-button");
 const dialog = document.querySelector("dialog");
 const dialogForm = document.querySelector("form[method='dialog']");
 const dialogCancelButton = document.querySelector(".cancel-button");
+const dialogSubmitButton = document.querySelector("#submit-button");
 
 const bookList = document.querySelector(".booklist");
 
@@ -19,9 +20,26 @@ addBookButton.addEventListener("click", () => {
   dialog.showModal();
 });
 dialogCancelButton.addEventListener("click", () => dialog.close("cancel"));
-dialogForm.addEventListener("submit", (e) => {
-  // Stops the browser from reloading the page
-  e.preventDefault();
+
+dialogSubmitButton.addEventListener("click", (e) => {
+  const titleIsMissing = checkIfMissing({
+    input: bookTitle,
+    errorMessage: "Title must be filled!",
+  });
+  const authorIsMissing = checkIfMissing({
+    input: bookAuthor,
+    errorMessage: "Author must be filled!",
+  });
+  const pagesIsMissing = checkIfMissing({
+    input: bookPages,
+    errorMessage: "Pages must be filled!",
+  });
+
+  if (titleIsMissing || authorIsMissing || pagesIsMissing) {
+    return;
+  }
+
+  dialogForm.submit();
 
   dialog.close();
   addBookToLibrary(
