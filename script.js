@@ -29,6 +29,8 @@ dialogForm.addEventListener("submit", (e) => {
   console.table(myLibrary);
 });
 
+/* Form Validations */
+
 // Changing status of a book
 bookList.addEventListener("click", (e) => {
   // Gets the element if the e.target is .book-status or inside it
